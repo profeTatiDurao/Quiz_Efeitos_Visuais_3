@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Parallax e Cursor Personalizado</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1e1e2f;
+            color: #f0f0f0;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #2b2b3d;
+            padding: 30px;
+            width: 450px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #00ffff;
+        }
+
+        .subtitulo {
+            font-size: 0.95rem;
+            color: #cccccc;
+            margin-bottom: 25px;
+        }
+
+        .pergunta {
+            text-align: left;
+            margin-bottom: 20px;
+            padding: 10px;
+            border-left: 3px solid #00ffff;
+            background-color: #242436;
+            border-radius: 5px;
+        }
+
+        .pergunta p {
+            font-weight: bold;
+        }
+
+        code {
+            color: #00ffff;
+            background-color: #1e1e2f;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #00ffff;
+            color: #1e1e2f;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #00b3b3;
+        }
+
+        #resultado {
+            font-weight: bold;
+            margin-top: 20px;
+            color: #00ffff;
+        }
+
+        #linkRespostas {
+            margin-top: 15px;
+            word-break: break-all;
+        }
+
+        #linkRespostas a {
+            color: #00ffff;
+            font-weight: bold;
+        }
+
+        .correto {
+            color: #00ff7f;
+            font-weight: bold;
+        }
+
+        .errado {
+            color: #ff4040;
+            font-weight: bold;
+        }
+
+        .neutro {
+            color: #ffd166;
+            font-weight: bold;
+        }
+
+        @media (max-width: 520px) {
+            .container {
+                width: 90%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Quiz - Parallax e Cursor Personalizado</h1>
+        <p class="subtitulo">Responda às perguntas e gere o link com suas respostas no final.</p>
+
+        <form id="quizForm">
+
+            <div class="pergunta" id="q1box">
+                <p>1) No efeito Parallax, o que a propriedade <code>background-attachment: fixed</code> faz?</p>
+                <label><input type="radio" name="q1" value="a"> Faz o texto desaparecer</label><br>
+                <label><input type="radio" name="q1" value="b"> Faz a imagem de fundo ficar fixa enquanto a página rola</label><br>
+                <label><input type="radio" name="q1" value="c"> Faz o botão mudar de cor</label><br>
+                <label><input type="radio" name="q1" value="d"> Faz o cursor ficar maior</label>
+            </div>
+
+            <div class="pergunta" id="q2box">
+                <p>2) Para que serve a camada <code>.parallax-overlay</code>?</p>
+                <label><input type="radio" name="q2" value="a"> Para escurecer a imagem de fundo e melhorar a leitura do texto</label><br>
+                <label><input type="radio" name="q2" value="b"> Para apagar a imagem da página</label><br>
+                <label><input type="radio" name="q2" value="c"> Para transformar a imagem em botão</label><br>
+                <label><input type="radio" name="q2" value="d"> Para impedir a rolagem da página</label>
+            </div>
+
+            <div class="pergunta" id="q3box">
+                <p>3) No código do Parallax, para que serve o <code>getBoundingClientRect()</code>?</p>
+                <label><input type="radio" name="q3" value="a"> Para descobrir a posição do elemento na tela</label><br>
+                <label><input type="radio" name="q3" value="b"> Para mudar a cor do fundo automaticamente</label><br>
+                <label><input type="radio" name="q3" value="c"> Para criar uma imagem nova</label><br>
+                <label><input type="radio" name="q3" value="d"> Para remover o HTML da página</label>
+            </div>
+
+            <div class="pergunta" id="q4box">
+                <p>4) No Parallax, o que acontece quando o JavaScript adiciona a classe <code>visible</code>?</p>
+                <label><input type="radio" name="q4" value="a"> O conteúdo some da tela</label><br>
+                <label><input type="radio" name="q4" value="b"> O conteúdo aparece com animação suave</label><br>
+                <label><input type="radio" name="q4" value="c"> A página fecha sozinha</label><br>
+                <label><input type="radio" name="q4" value="d"> O botão é apagado</label>
+            </div>
+
+            <div class="pergunta" id="q5box">
+                <p>5) No cursor personalizado, para que serve a div <code>&lt;div class="custom-cursor"&gt;&lt;/div&gt;</code>?</p>
+                <label><input type="radio" name="q5" value="a"> Para criar o elemento visual que será usado como cursor personalizado</label><br>
+                <label><input type="radio" name="q5" value="b"> Para criar uma nova página</label><br>
+                <label><input type="radio" name="q5" value="c"> Para esconder todos os botões</label><br>
+                <label><input type="radio" name="q5" value="d"> Para bloquear o mouse do usuário</label>
+            </div>
+
+            <div class="pergunta" id="q6box">
+                <p>6) No CSS do cursor, por que usamos <code>pointer-events: none</code>?</p>
+                <label><input type="radio" name="q6" value="a"> Para o cursor personalizado não bloquear cliques nos botões e links</label><br>
+                <label><input type="radio" name="q6" value="b"> Para o cursor ficar invisível para sempre</label><br>
+                <label><input type="radio" name="q6" value="c"> Para impedir o JavaScript de funcionar</label><br>
+                <label><input type="radio" name="q6" value="d"> Para deixar a página sem rolagem</label>
+            </div>
+
+            <div class="pergunta" id="q7box">
+                <p>7) No JavaScript do cursor, o que representam <code>e.clientX</code> e <code>e.clientY</code>?</p>
+                <label><input type="radio" name="q7" value="a"> A largura e a altura da imagem de fundo</label><br>
+                <label><input type="radio" name="q7" value="b"> A posição horizontal e vertical do mouse na tela</label><br>
+                <label><input type="radio" name="q7" value="c"> A cor e o tamanho do botão</label><br>
+                <label><input type="radio" name="q7" value="d"> O nome das classes CSS</label>
+            </div>
+
+            <div class="pergunta" id="q8box">
+                <p>8) O que acontece quando o mouse entra em um botão, link ou card interativo?</p>
+                <label><input type="radio" name="q8" value="a"> A classe <code>hover</code> é adicionada ao cursor personalizado</label><br>
+                <label><input type="radio" name="q8" value="b"> A página recarrega automaticamente</label><br>
+                <label><input type="radio" name="q8" value="c"> O JavaScript é apagado</label><br>
+                <label><input type="radio" name="q8" value="d"> O fundo da página vira branco</label>
+            </div>
+
+            <button type="button" onclick="corrigir()">Enviar Respostas</button>
+        </form>
+
+        <p id="resultado"></p>
+        <p id="linkRespostas"></p>
+    </div>
+
+    <script>
+        function corrigir() {
+            const respostasCorretas = {
+                q1: "b",
+                q2: "a",
+                q3: "a",
+                q4: "b",
+                q5: "a",
+                q6: "a",
+                q7: "b",
+                q8: "a"
+            };
+
+            let pontos = 0;
+            const total = Object.keys(respostasCorretas).length;
+            const form = document.getElementById("quizForm");
+
+            // Lista que vai guardar as respostas para montar o link
+            let params = [];
+
+            for (const q in respostasCorretas) {
+                const box = document.getElementById(q + "box");
+
+                // Remove feedback antigo, caso o aluno clique em enviar mais de uma vez
+                const antigo = box.querySelector(".feedback");
+                if (antigo) antigo.remove();
+
+                // Procura a alternativa marcada pelo aluno
+                const marcado = form.querySelector(`input[name="${q}"]:checked`);
+
+                // Se não tiver resposta marcada, salva como "nao_respondeu"
+                const respostaAluno = marcado ? marcado.value : "nao_respondeu";
+
+                // Guarda a resposta do aluno no link
+                params.push(`${q}=${respostaAluno}`);
+
+                // Cria o texto de feedback da questão
+                const feedback = document.createElement("p");
+                feedback.classList.add("feedback");
+
+                if (respostaAluno === "nao_respondeu") {
+                    feedback.textContent = "⚠️ Você não marcou nenhuma alternativa.";
+                    feedback.classList.add("neutro");
+                } else if (respostaAluno === respostasCorretas[q]) {
+                    pontos++;
+                    feedback.textContent = "✅ Correto!";
+                    feedback.classList.add("correto");
+                } else {
+                    let respostaCorretaTexto = "";
+                    const inputs = box.querySelectorAll("label input");
+
+                    inputs.forEach(input => {
+                        if (input.value === respostasCorretas[q]) {
+                            respostaCorretaTexto = input.parentNode.textContent.trim();
+                        }
+                    });
+
+                    feedback.textContent = `❌ Errado. A resposta correta é: ${respostaCorretaTexto}`;
+                    feedback.classList.add("errado");
+                }
+
+                box.appendChild(feedback);
+            }
+
+            // Mostra a pontuação final
+            document.getElementById("resultado").textContent =
+                `Você acertou ${pontos} de ${total} questões.`;
+
+            // Adiciona pontuação no link
+            params.push(`pontos=${pontos}`);
+            params.push(`total=${total}`);
+
+            // Monta o link final da página com as respostas na URL
+            const urlBase = window.location.origin + window.location.pathname;
+            const link = urlBase + "?" + params.join("&");
+
+            // Mostra o link para copiar ou abrir
+            document.getElementById("linkRespostas").innerHTML =
+                `🔗 Link com respostas e status:<br><a href="${link}" target="_blank">${link}</a>`;
+        }
+    </script>
+
+</body>
+
+</html>
